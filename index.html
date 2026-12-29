@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Meca Avellaneda, maqueta</title>
+<meta name="description" content="Maqueta de presentación para La Meca, club de pádel y fútbol en Sarandí. No es el sitio oficial.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b4fd8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b4fd8'/%3E%3Cpath d='M9 7h14v18H9M12 16h11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#reservar">Ir a reservar</a>
+<p class="aviso">Maqueta de presentación. No es el sitio oficial de La Meca.</p>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="La Meca, inicio"><span aria-hidden="true">LA M<i>E</i>CA</span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#reservar">Reservar</a><a href="#falta">Falta uno</a><a href="#jugada">Tu jugada</a><a href="#torneo">Torneo</a><a href="#clases">Clases</a><a href="#bar">Bar</a><a href="#store">Store</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <button class="b-visita" type="button" data-abre="visita">Mi visita <span class="cuenta" data-cuenta>0</span></button>
+  <button class="b-menu" type="button" data-abre="menu">Menú</button>
+</header>
+
+<main id="inicio">
+<section class="hero" aria-labelledby="h1">
+  <img src="fotos/canchas-1920.webp" srcset="fotos/canchas-900.webp 900w, fotos/canchas-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="Dos canchas de pádel azules vistas desde arriba, con gente jugando entre árboles">
+  <div class="hero-t">
+    <h1 id="h1"><span class="gigante" aria-hidden="true">LA M<i>E</i>CA</span><span class="oculto">La Meca Avellaneda. </span><span class="bajada">Pádel, fútbol y tercer tiempo en Sarandí</span></h1>
+    <p class="estado" data-estado></p>
+  </div>
+</section>
+
+<form class="rapido" data-rapido aria-label="Buscar cancha libre">
+  <fieldset class="deportes"><legend>Qué jugás</legend>
+    <label><input type="radio" name="dep" value="padel" checked><span>Pádel</span></label>
+    <label><input type="radio" name="dep" value="f5"><span>Fútbol 5</span></label>
+    <label><input type="radio" name="dep" value="f8"><span>Fútbol 8</span></label>
+  </fieldset>
+  <label class="campo">Qué día<select name="dia" data-dias></select></label>
+  <label class="campo">A qué hora<select name="hora" data-horas></select></label>
+  <button class="b b-pelota">Ver canchas libres</button>
+</form>
+
+<section class="reservar" id="reservar" aria-labelledby="t-res">
+  <div class="cont">
+    <div class="tit"><h2 id="t-res">Elegí tu cancha en el plano</h2><p>Cambiá el día o la hora y el club se actualiza. Desde las 18 se prenden las luces.</p></div>
+    <div class="dias" data-tira-dias role="group" aria-label="Día"></div>
+    <div class="horas" data-tira-horas role="group" aria-label="Hora de inicio"></div>
+    <div class="tablero">
+      <div class="plano" data-plano></div>
+      <aside class="turno" aria-labelledby="t-turno">
+        <h3 id="t-turno">Tu turno</h3>
+        <div data-turno aria-live="polite"></div>
+      </aside>
+    </div>
+    <ul class="leyenda"><li class="l-libre">Libre</li><li class="l-ocup">Ocupada</li><li class="l-eleg">La que elegiste</li></ul>
+  </div>
+</section>
+
+<section class="falta" id="falta" aria-labelledby="t-fal">
+  <div class="cont">
+    <div class="tit"><h2 id="t-fal">¿Falta uno? Entrá vos</h2><p>Partidos armados que buscan gente. Tocá el lugar vacío y quedás anotado.</p></div>
+    <div class="partidos" data-partidos></div>
+    <p class="pie-sec">¿A tu grupo le falta alguien? Al reservar poné cuántos son y el partido aparece acá.</p>
+  </div>
+</section>
+
+<section class="jugada" id="jugada" aria-labelledby="t-jug">
+  <div class="cont jug-g">
+    <div class="jug-t"><h2 id="t-jug">Ese punto merece otra vuelta</h2>
+      <p>Las canchas tienen cámaras. Terminás de jugar, buscás tu turno y revivís la jugada.</p>
+      <div class="clips" data-clips role="group" aria-label="Jugadas del partido"></div>
+      <div class="mandos"><button class="b b-pelota" type="button" data-play>Ver la jugada</button>
+      <label class="tilde"><input type="checkbox" data-lenta> Cámara lenta</label></div>
+      <p class="chico">Recreación dibujada. En la página real se ve el video de la cámara.</p>
+    </div>
+    <svg class="repe" viewBox="-14 -14 428 228" role="img" aria-label="Cancha de pádel vista desde arriba con el recorrido de la pelota"><use href="#c-padel-h"/><path data-traza/><g data-golpes></g><circle data-bola r="6"/></svg>
+  </div>
+</section>
+
+<section class="torneo" id="torneo" aria-labelledby="t-tor">
+  <div class="cont">
+    <div class="tit"><h2 id="t-tor">El torneo se sigue desde acá</h2><p>El cuadro se actualiza con cada resultado y las parejas se anotan solas.</p></div>
+    <div class="cuadro" data-cuadro tabindex="0" role="region" aria-label="Cuadro del torneo de ejemplo"></div>
+    <div class="anotar">
+      <div><h3>Próxima fecha: sábado, desde las 10</h3><p><strong data-inscriptas></strong></p><ul class="parejas" data-parejas></ul></div>
+      <form data-f-torneo novalidate>
+        <label class="campo">Vos<input name="a" autocomplete="name" required maxlength="40"><span class="error" id="e-a"></span></label>
+        <label class="campo">Tu pareja<input name="b" autocomplete="off" required maxlength="40"><span class="error" id="e-b"></span></label>
+        <label class="campo">Categoría<select name="c"><option>Octava</option><option>Séptima</option><option>Sexta</option><option>Mixto</option></select></label>
+        <button class="b">Anotar la pareja</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="clases" id="clases" aria-labelledby="t-cla">
+  <img src="fotos/futbol.webp" width="1400" height="1017" loading="lazy" alt="Cancha de césped sintético con el arco en primer plano">
+  <div class="clases-c">
+    <h2 id="t-cla">Aprender también es jugar</h2>
+    <p>Academia de pádel para chicos y grandes, y escuela de fútbol.</p>
+    <div class="filtro" data-filtro-clases role="group" aria-label="Filtrar clases"></div>
+    <ul class="lista-clases" data-clases></ul>
+  </div>
+</section>
+
+<section class="kora" id="kora" aria-labelledby="t-kor">
+  <div class="cont kora-g">
+    <div class="kora-t"><h2 id="t-kor">Kora, pilates reformer</h2>
+      <p>Ocho camillas y clases para todas las edades, adentro del club. Elegí el horario y tu camilla.</p>
+      <div class="horas horas-k" data-kora-horas role="group" aria-label="Horario de pilates"></div>
+      <div class="camillas" data-camillas role="group" aria-label="Camillas"></div>
+      <button class="b" type="button" data-kora-ok disabled>Elegí una camilla</button>
+    </div>
+    <img src="fotos/reformer.webp" width="1300" height="867" loading="lazy" alt="Mujer entrenando con pesas sobre una camilla de pilates reformer">
+  </div>
+</section>
+
+<section class="bar" id="bar" aria-labelledby="t-bar">
+  <img src="fotos/bar.webp" width="1400" height="859" loading="lazy" alt="Tres jarras de cerveza sobre una mesa de madera al aire libre">
+  <div class="cont bar-c">
+    <div class="tit"><h2 id="t-bar">El tercer tiempo se pide antes</h2><p>Elegís desde la cancha y cuando salís está en la mesa.</p></div>
+    <div class="carta" data-carta></div>
+  </div>
+</section>
+
+<section class="store" id="store" aria-labelledby="t-sto">
+  <div class="cont">
+    <div class="tit"><h2 id="t-sto">Meca Store</h2><p>Elegí color y talle, y lo retirás el día que venís a jugar.</p></div>
+    <div class="percha" data-store></div>
+  </div>
+</section>
+
+<section class="cumple" id="cumple" aria-labelledby="t-cum">
+  <div class="cont cumple-g">
+    <div><h2 id="t-cum">Cumple con pelota</h2><p>Armalo a tu medida y mirá el precio al instante.</p><p class="total"><span data-c-total></span><small data-c-uno></small></p></div>
+    <form data-cumple>
+      <label class="campo"><span>Invitados: <output data-inv>16</output></span><input type="range" name="n" aria-label="Invitados" min="8" max="40" value="16"></label>
+      <fieldset class="deportes"><legend>Cuánto dura</legend><label><input type="radio" name="h" value="2" checked><span>2 horas</span></label><label><input type="radio" name="h" value="3"><span>3 horas</span></label></fieldset>
+      <fieldset class="tildes"><legend>Qué sumás</legend>
+        <label class="tilde"><input type="checkbox" name="profe" checked> Profe que organiza los partidos</label>
+        <label class="tilde"><input type="checkbox" name="comida" checked> Panchos, pizza y gaseosa</label>
+        <label class="tilde"><input type="checkbox" name="camara"> Video del partido</label></fieldset>
+      <button class="b b-pelota">Sumar el cumple a mi visita</button>
+    </form>
+  </div>
+</section>
+
+<section class="llegar" id="llegar" aria-labelledby="t-lle">
+  <div class="cont llegar-g">
+    <div><h2 id="t-lle">Nicaragua 16427, Sarandí</h2>
+      <p>En Parque Avellaneda Shopping, al lado del Acceso Sudeste.</p>
+      <dl><dt>Horario</dt><dd>8 a 2 de la mañana <span data-estado2></span></dd><dt>Teléfono</dt><dd>011 6507-7973</dd><dt>Instagram</dt><dd>@lam3ca.avellaneda, @lameca.quilmes y @lameca.cda</dd><dt>En Google</dt><dd>4,7 de 5, con 184 opiniones</dd></dl>
+      <a class="b" href="https://www.google.com/maps/search/?api=1&query=La+Meca+Nicaragua+16427+Sarandi" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+    <img src="fotos/partido.webp" width="1300" height="668" loading="lazy" alt="Partido de dobles en una cancha de pádel azul">
+  </div>
+</section>
+
+<section class="real" id="real" aria-labelledby="t-rea">
+  <div class="cont">
+    <h2 id="t-rea">Qué es prueba y qué será real</h2>
+    <div class="real-g">
+      <div><h3>Ya se puede probar</h3><ul><li>Reservar en el plano, con precio por jugador</li><li>Sumarse a un partido o publicar el propio</li><li>Anotar parejas, clases y camillas de pilates</li><li>Pedir del bar y del store en un solo mensaje</li><li>Calcular un cumpleaños</li><li>Manejar turnos y precios desde el panel del club</li></ul></div>
+      <div><h3>Se suma en la página final</h3><ul><li>Turnos compartidos en vivo entre todos los clientes</li><li>El mensaje sale directo al WhatsApp del club</li><li>Seña por Mercado Pago, si el club la quiere</li><li>Videos verdaderos de las cámaras</li><li>Logo, fotos, precios y carta del club</li><li>Ingreso con clave para el panel</li></ul></div>
+    </div>
+    <p>Son de ejemplo la cantidad de canchas, los turnos ocupados, los precios, los partidos, las parejas, las clases, la carta y los productos.</p>
+    <button class="b" type="button" data-abre="panel">Abrir el panel del club</button>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="cont">
+  <p class="gigante" aria-hidden="true">LA M<i>E</i>CA</p>
+  <p>Maqueta de presentación hecha por Matias Achucarro. Fotos ilustrativas: pádel, Nenad Stojković (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recortada); fútbol, W.carter; pilates, Maddi Bazzocco; bar, Wainuiomartian (CC0). Vía Wikimedia Commons.</p>
+</div></footer>
+
+<div class="barra"><button class="b b-pelota" type="button" data-ir="reservar">Reservar</button><button class="b" type="button" data-abre="visita">Mi visita <span class="cuenta" data-cuenta>0</span></button></div>
+<p class="nota" role="status" data-nota></p>
+
+<dialog id="menu" closedby="any" aria-label="Menú"><button class="cerrar" type="button" data-cierra>Cerrar</button><nav class="menu-l" data-menu></nav></dialog>
+<dialog id="visita" closedby="any" aria-labelledby="t-vis"><button class="cerrar" type="button" data-cierra>Cerrar</button><h2 id="t-vis">Mi visita</h2><div data-visita></div></dialog>
+<dialog id="panel" class="ancho" closedby="any" aria-labelledby="t-pan"><button class="cerrar" type="button" data-cierra>Cerrar</button><h2 id="t-pan">Panel del club</h2><p>Esto lo ve solo el club. Lo que cambies acá se refleja en la página.</p><div data-panel></div></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="c-padel" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 30.5h100M0 169.5h100M50 30.5v139" class="ln"/><path d="M-2 100h104" class="red"/></symbol>
+  <symbol id="c-fut" viewBox="0 0 200 110" preserveAspectRatio="none"><path d="M100 0v110M0 25h28v60H0M200 25h-28v60h28" class="ln"/><circle cx="100" cy="55" r="18" class="ln"/><circle cx="100" cy="55" r="1.6" fill="#fff"/></symbol>
+  <g id="c-padel-h"><rect width="400" height="200" class="piso"/><path d="M61 0v200M339 0v200M61 100h278" class="ln"/><path d="M200-6v212" class="red"/><path d="M0 0h400v200H0z" class="vid"/></g>
+</defs></svg>
+<script src="app.js"></script>
+</body></html>
