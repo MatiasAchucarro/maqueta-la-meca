@@ -26,10 +26,14 @@
 
 <main id="inicio">
 <section class="hero" aria-labelledby="h1">
-  <img src="fotos/canchas-1920.webp" srcset="fotos/canchas-900.webp 900w, fotos/canchas-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="Dos canchas de pádel azules vistas desde arriba, con gente jugando entre árboles">
+  <svg class="lineas" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 610 980-60M300 760 1500-28M-60 40 700 780M640-60 1480 760"/></svg>
   <div class="hero-t">
-    <h1 id="h1"><span class="gigante" aria-hidden="true">LA M<i>E</i>CA</span><span class="oculto">La Meca Avellaneda. </span><span class="bajada">Pádel, fútbol y tercer tiempo en Sarandí</span></h1>
+    <h1 id="h1"><span class="gigante" aria-hidden="true">LA<br>M<i>E</i>CA</span><span class="oculto">La Meca Avellaneda. </span><span class="bajada">Pádel, fútbol y tercer tiempo en Sarandí</span></h1>
     <p class="estado" data-estado></p>
+  </div>
+  <div class="jugador">
+    <svg class="pelota" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M4 9c12 3 14 19 4 27M36 31C25 27 24 12 33 5"/></svg>
+    <img src="fotos/portada.webp" srcset="fotos/portada-560.webp 560w, fotos/portada.webp 690w" sizes="(max-width:900px) 60vw, 30vw" width="690" height="1159" fetchpriority="high" alt="Jugador de pádel en el aire, a punto de rematar">
   </div>
 </section>
 
@@ -43,6 +47,15 @@
   <label class="campo">A qué hora<select name="hora" data-horas></select></label>
   <button class="b b-pelota">Ver canchas libres</button>
 </form>
+
+<nav class="tira" aria-label="Qué hay en el club">
+  <a href="#reservar"><img src="fotos/tira-padel.webp" width="720" height="1033" loading="lazy" alt="Jugadora de pádel esperando la pelota con la paleta en alto"><span>Pádel</span></a>
+  <a href="#reservar"><img src="fotos/tira-futbol.webp" width="720" height="1017" loading="lazy" alt="Jugador de espaldas con la camiseta naranja de La Meca"><span>Fútbol</span></a>
+  <a href="#torneo"><img src="fotos/tira-torneo.webp" width="720" height="810" loading="lazy" alt="Trofeos dorados listos para la premiación"><span>Torneos</span></a>
+  <a href="#kora"><img src="fotos/tira-pilates.webp" width="706" height="648" loading="lazy" alt="Dos mujeres entrenando con mancuernas"><span>Pilates</span></a>
+  <a href="#bar"><img src="fotos/tira-bar.webp" width="720" height="894" loading="lazy" alt="Amigos brindando en una mesa del bar"><span>Bar</span></a>
+  <a href="#store"><img src="fotos/tira-store.webp" width="720" height="972" loading="lazy" alt="Frente del Meca Store"><span>Store</span></a>
+</nav>
 
 <section class="reservar" id="reservar" aria-labelledby="t-res">
   <div class="cont">
@@ -62,9 +75,9 @@
 
 <section class="falta" id="falta" aria-labelledby="t-fal">
   <div class="cont">
-    <div class="tit"><h2 id="t-fal">¿Falta uno? Entrá vos</h2><p>Partidos armados que buscan gente. Tocá el lugar vacío y quedás anotado.</p></div>
+    <div class="falta-g"><div class="tit"><h2 id="t-fal">¿Falta uno? Entrá vos</h2><p>Partidos armados que buscan gente. Tocá el lugar vacío y quedás anotado.</p><p>¿A tu grupo le falta alguien? Al reservar poné cuántos son y el partido aparece acá.</p></div>
+    <img src="fotos/falta.webp" width="853" height="768" loading="lazy" alt="Tres jugadoras de pádel abrazadas junto a la red"></div>
     <div class="partidos" data-partidos></div>
-    <p class="pie-sec">¿A tu grupo le falta alguien? Al reservar poné cuántos son y el partido aparece acá.</p>
   </div>
 </section>
 
@@ -75,17 +88,19 @@
       <div class="clips" data-clips role="group" aria-label="Jugadas del partido"></div>
       <div class="mandos"><button class="b b-pelota" type="button" data-play>Ver la jugada</button>
       <label class="tilde"><input type="checkbox" data-lenta> Cámara lenta</label></div>
-      <p class="chico">Recreación dibujada. En la página real se ve el video de la cámara.</p>
+      <p class="chico">Recorrido dibujado sobre una toma de la cancha. En la página real se ve el video de la cámara.</p>
     </div>
-    <svg class="repe" viewBox="-14 -14 428 228" role="img" aria-label="Cancha de pádel vista desde arriba con el recorrido de la pelota"><use href="#c-padel-h"/><path data-traza/><g data-golpes></g><circle data-bola r="6"/></svg>
+    <svg class="repe" viewBox="0 0 1080 1052" role="img" aria-label="Cancha de pádel de La Meca vista desde la cámara, con el recorrido de la pelota"><image href="fotos/camara.webp" width="1080" height="1052"/><path data-traza/><g data-golpes></g><circle data-bola r="13"/></svg>
   </div>
 </section>
 
 <section class="torneo" id="torneo" aria-labelledby="t-tor">
+  <img src="fotos/torneo.webp" width="1280" height="597" loading="lazy" alt="Grupo grande de jugadores festejando bajo el cartel de La Meca">
   <div class="cont">
     <div class="tit"><h2 id="t-tor">El torneo se sigue desde acá</h2><p>El cuadro se actualiza con cada resultado y las parejas se anotan solas.</p></div>
     <div class="cuadro" data-cuadro tabindex="0" role="region" aria-label="Cuadro del torneo de ejemplo"></div>
     <div class="anotar">
+      <img src="fotos/abrazo.webp" width="853" height="1178" loading="lazy" alt="Dos compañeros de equipo abrazados después del partido">
       <div><h3>Próxima fecha: sábado, desde las 10</h3><p><strong data-inscriptas></strong></p><ul class="parejas" data-parejas></ul></div>
       <form data-f-torneo novalidate>
         <label class="campo">Vos<input name="a" autocomplete="name" required maxlength="40"><span class="error" id="e-a"></span></label>
@@ -98,7 +113,7 @@
 </section>
 
 <section class="clases" id="clases" aria-labelledby="t-cla">
-  <img src="fotos/futbol.webp" width="1400" height="1017" loading="lazy" alt="Cancha de césped sintético con el arco en primer plano">
+  <div class="clases-f"><img src="fotos/profe.webp" width="853" height="1126" loading="lazy" alt="Profesor de pádel con pelotas en la mano"><img src="fotos/futbol.webp" width="853" height="1126" loading="lazy" alt="Dos jugadores de fútbol disputando la pelota"></div>
   <div class="clases-c">
     <h2 id="t-cla">Aprender también es jugar</h2>
     <p>Academia de pádel para chicos y grandes, y escuela de fútbol.</p>
@@ -115,12 +130,11 @@
       <div class="camillas" data-camillas role="group" aria-label="Camillas"></div>
       <button class="b" type="button" data-kora-ok disabled>Elegí una camilla</button>
     </div>
-    <img src="fotos/reformer.webp" width="1300" height="867" loading="lazy" alt="Mujer entrenando con pesas sobre una camilla de pilates reformer">
+    <img src="fotos/kora.webp" width="720" height="675" loading="lazy" alt="Dos mujeres entrenando en las camillas de Kora">
   </div>
 </section>
 
 <section class="bar" id="bar" aria-labelledby="t-bar">
-  <img src="fotos/bar.webp" width="1400" height="859" loading="lazy" alt="Tres jarras de cerveza sobre una mesa de madera al aire libre">
   <div class="cont bar-c">
     <div class="tit"><h2 id="t-bar">El tercer tiempo se pide antes</h2><p>Elegís desde la cancha y cuando salís está en la mesa.</p></div>
     <div class="carta" data-carta></div>
@@ -129,13 +143,15 @@
 
 <section class="store" id="store" aria-labelledby="t-sto">
   <div class="cont">
-    <div class="tit"><h2 id="t-sto">Meca Store</h2><p>Elegí color y talle, y lo retirás el día que venís a jugar.</p></div>
+    <div class="store-g"><div class="tit"><h2 id="t-sto">Meca Store</h2><p>Elegí color y talle, y lo retirás el día que venís a jugar.</p></div>
+    <img src="fotos/store-1.webp" width="960" height="1280" loading="lazy" alt="Perchero con camisetas en el Meca Store"><img src="fotos/store-2.webp" width="960" height="1152" loading="lazy" alt="Mostrador del store con medias, un busto dorado y una copa"></div>
     <div class="percha" data-store></div>
   </div>
 </section>
 
 <section class="cumple" id="cumple" aria-labelledby="t-cum">
   <div class="cont cumple-g">
+    <img src="fotos/pelotas.webp" width="853" height="1216" loading="lazy" alt="Canasto lleno de pelotas de pádel">
     <div><h2 id="t-cum">Cumple con pelota</h2><p>Armalo a tu medida y mirá el precio al instante.</p><p class="total"><span data-c-total></span><small data-c-uno></small></p></div>
     <form data-cumple>
       <label class="campo"><span>Invitados: <output data-inv>16</output></span><input type="range" name="n" aria-label="Invitados" min="8" max="40" value="16"></label>
@@ -155,7 +171,7 @@
       <p>En Parque Avellaneda Shopping, al lado del Acceso Sudeste.</p>
       <dl><dt>Horario</dt><dd>8 a 2 de la mañana <span data-estado2></span></dd><dt>Teléfono</dt><dd>011 6507-7973</dd><dt>Instagram</dt><dd>@lam3ca.avellaneda, @lameca.quilmes y @lameca.cda</dd><dt>En Google</dt><dd>4,7 de 5, con 184 opiniones</dd></dl>
       <a class="b" href="https://www.google.com/maps/search/?api=1&query=La+Meca+Nicaragua+16427+Sarandi" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-    <img src="fotos/partido.webp" width="1300" height="668" loading="lazy" alt="Partido de dobles en una cancha de pádel azul">
+    <img src="fotos/club.webp" width="853" height="1062" loading="lazy" alt="Grupo de jugadores junto a la red, con el logo de La Meca en la pared">
   </div>
 </section>
 
@@ -164,7 +180,7 @@
     <h2 id="t-rea">Qué es prueba y qué será real</h2>
     <div class="real-g">
       <div><h3>Ya se puede probar</h3><ul><li>Reservar en el plano, con precio por jugador</li><li>Sumarse a un partido o publicar el propio</li><li>Anotar parejas, clases y camillas de pilates</li><li>Pedir del bar y del store en un solo mensaje</li><li>Calcular un cumpleaños</li><li>Manejar turnos y precios desde el panel del club</li></ul></div>
-      <div><h3>Se suma en la página final</h3><ul><li>Turnos compartidos en vivo entre todos los clientes</li><li>El mensaje sale directo al WhatsApp del club</li><li>Seña por Mercado Pago, si el club la quiere</li><li>Videos verdaderos de las cámaras</li><li>Logo, fotos, precios y carta del club</li><li>Ingreso con clave para el panel</li></ul></div>
+      <div><h3>Se suma en la página final</h3><ul><li>Turnos compartidos en vivo entre todos los clientes</li><li>El mensaje sale directo al WhatsApp del club</li><li>Seña por Mercado Pago, si el club la quiere</li><li>Videos verdaderos de las cámaras</li><li>Precios, carta y productos del club</li><li>Ingreso con clave para el panel</li></ul></div>
     </div>
     <p>Son de ejemplo la cantidad de canchas, los turnos ocupados, los precios, los partidos, las parejas, las clases, la carta y los productos.</p>
     <button class="b" type="button" data-abre="panel">Abrir el panel del club</button>
@@ -174,7 +190,7 @@
 
 <footer class="pie"><div class="cont">
   <p class="gigante" aria-hidden="true">LA M<i>E</i>CA</p>
-  <p>Maqueta de presentación hecha por Matias Achucarro. Fotos ilustrativas: pádel, Nenad Stojković (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recortada); fútbol, W.carter; pilates, Maddi Bazzocco; bar, Wainuiomartian (CC0). Vía Wikimedia Commons.</p>
+  <p>Maqueta de presentación hecha por Matias Achucarro. Fotos publicadas por La Meca en su perfil de Google y en su Instagram.</p>
 </div></footer>
 
 <div class="barra"><button class="b b-pelota" type="button" data-ir="reservar">Reservar</button><button class="b" type="button" data-abre="visita">Mi visita <span class="cuenta" data-cuenta>0</span></button></div>

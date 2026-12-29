@@ -173,16 +173,23 @@ function lugar(k) {
 }
 
 /* ---------- Tu jugada: la persona la pone en marcha ---------- */
+// Puntos sobre la foto de la cámara (1080 x 1052): x, y, golpe y altura del vuelo desde el punto anterior.
 const CLIPS = [
-  { t: 'Globo y remate', p: [[50, 150, 'Globo'], [330, 60, 'Pique'], [392, 48], [340, 96, 'Bajada'], [150, 120, 'Remate'], [290, 170, 'Pique'], [400, 196]] },
-  { t: 'Bajada de pared', p: [[340, 40, 'Saque'], [110, 130, 'Pique'], [8, 160], [70, 140, 'De pared'], [300, 30, 'Pique'], [392, 12], [414, 4, 'Afuera']] },
-  { t: 'Bandeja ganadora', p: [[60, 60, 'Volea'], [300, 150, 'Globo'], [120, 60, 'Bandeja'], [340, 180, 'Pique'], [360, 200], [388, 176, 'Punto']] }
+  { t: 'Globo y remate', p: [[486, 480, 'Globo'], [640, 256, 'Pique', 210], [735, 172, 'Bajada', 6], [430, 285, 'Remate', 40], [720, 266, 'Pique', 0], [905, 205, 'Punto', 30]] },
+  { t: 'Bajada de pared', p: [[697, 178, 'Saque'], [330, 640, 'Pique', 30], [215, 900, '', 40], [300, 780, 'De pared', 0], [800, 252, 'Pique', 240], [965, 140, 'Afuera', 50]] },
+  { t: 'Bandeja ganadora', p: [[467, 190, 'Globo'], [985, 425, 'Bandeja', 190], [380, 258, 'Pique', 20], [262, 215, '', 0], [225, 262, 'Punto', 10]] }
 ];
+CLIPS.forEach(c => c.p = c.p.flatMap((b, i) => {
+  const a = c.p[i - 1];
+  if (!a) return [b];
+  return Array.from({ length: 16 }, (_, k) => { const f = (k + 1) / 16; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f - b[3] * 4 * f * (1 - f), k === 15 ? b[2] : '']; });
+}));
 let clip = 0, cuadroAnim = 0;
 const largo = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 function golpes(pts) {
-  $('[data-golpes]').innerHTML = pts.filter(p => p[2]).map(([x, y, t]) =>
-    `<circle cx="${x}" cy="${y}" r="4"/><text x="${x > 360 ? 398 : x}" y="${y < 24 ? y + 16 : y - 9}" text-anchor="${x > 360 ? 'end' : 'middle'}">${t}</text>`).join('');
+  // Solo el último golpe lleva nombre: a lo lejos los puntos quedan muy juntos.
+  $('[data-golpes]').innerHTML = pts.filter(p => p[2]).map(([x, y, t], i, h) =>
+    `<circle cx="${x}" cy="${y}" r="9"/>` + (i < h.length - 1 ? '' : `<text x="${x}" y="${y < 200 ? y + 58 : y - 28}" text-anchor="${x > 860 ? 'end' : x < 240 ? 'start' : 'middle'}">${t}</text>`)).join('');
 }
 function dibujaClip(hasta) {
   const pts = CLIPS[clip].p, hechos = [pts[0]];
@@ -201,10 +208,10 @@ const total = () => CLIPS[clip].p.slice(1).reduce((s, p, i) => s + largo(CLIPS[c
 function repeticion(mover) {
   cancelAnimationFrame(cuadroAnim);
   pinta($('[data-clips]'), CLIPS.map((c, i) => `<button type="button" class="fi" data-k="c${i}" data-clip="${i}" aria-pressed="${i === clip}">${c.t}</button>`).join(''));
-  if (!mover || quieto.matches) return dibujaClip(1e9);
+  if (!mover) return dibujaClip(1e9);
   let antes = 0, va = 0; const fin = total();
   const paso = t => {
-    if (antes) va += (t - antes) * ($('[data-lenta]').checked ? .13 : .42);
+    if (antes) va += (t - antes) * ($('[data-lenta]').checked ? .3 : .95);
     antes = t; dibujaClip(va);
     if (va < fin) cuadroAnim = requestAnimationFrame(paso);
   };
@@ -290,16 +297,16 @@ function reservaCamilla() {
 
 /* ---------- Bar ---------- */
 const CARTA = [
-  ['Para picar', [['Papas con cheddar', 9500], ['Picada para cuatro', 26000], ['Bastones de muzzarella', 8800]]],
-  ['Para comer', [['Hamburguesa La Meca', 12500], ['Pizza muzzarella', 14000], ['Tostado de jamón y queso', 7800]]],
-  ['Para tomar', [['Pinta de birra', 5500], ['Gaseosa', 3200], ['Agua', 2400]]]
+  ['Para picar', [['Papas con cheddar', 9500, 'papas'], ['Bastones de muzzarella', 8800, 'bastones'], ['Empanadas, media docena', 13500, 'empanadas']]],
+  ['Cocina y café', [['Hamburguesa con papas', 12500, 'burger'], ['Milanesa napolitana', 16500, 'mila'], ['Café con leche', 6200, 'cafe']]],
+  ['Para tomar', [['Fernet con cola', 7500, 'fernet'], ['Tinto de verano', 6800, 'tinto'], ['Trago de la casa', 8200, 'coctel']]]
 ];
 const PLATOS = CARTA.flatMap(c => c[1]), cant = {};
 function bar() {
   let i = 0;
-  pinta($('[data-carta]'), CARTA.map(([t, ps]) => `<div><h3>${t}</h3>${ps.map(([n, p]) => {
+  pinta($('[data-carta]'), CARTA.map(([t, ps]) => `<div><h3>${t}</h3>${ps.map(([n, p, f]) => {
     const k = i++, q = cant[k] || 0;
-    return `<div class="plato"><span>${n}<small>${pesos(p)}</small></span><div class="paso"><button type="button" data-k="b-${k}" data-plato="${k}" data-suma="-1" aria-label="Sacar ${n}" ${q ? '' : 'disabled'}>−</button><output>${q}</output><button type="button" data-k="b+${k}" data-plato="${k}" data-suma="1" aria-label="Agregar ${n}">+</button></div></div>`;
+    return `<div class="plato"><div class="foto"><img src="fotos/${f}.webp" width="600" height="600" loading="lazy" alt=""></div><span class="que">${n}<small>${pesos(p)}</small></span><div class="paso"><button type="button" data-k="b-${k}" data-plato="${k}" data-suma="-1" aria-label="Sacar ${n}" ${q ? '' : 'disabled'}>−</button><output>${q}</output><button type="button" data-k="b+${k}" data-plato="${k}" data-suma="1" aria-label="Agregar ${n}">+</button></div></div>`;
   }).join('')}</div>`).join(''));
 }
 function pide(i, s) {
@@ -347,7 +354,7 @@ function cumple() {
 
 /* ---------- Mi visita ---------- */
 let nombre = '';
-const mensaje = () => `Hola La Meca, soy ${nombre.trim() || '(tu nombre)'}. Quiero reservar:\n${items.map(x => `- ${x.t}: ${x.s}. ${pesos(x.p)}`).join('\n')}\nTotal aproximado: ${pesos(items.reduce((s, x) => s + x.p, 0))}`;
+const mensaje = () => `Hola La Meca, soy ${nombre.trim() || '(tu nombre)'}. Quiero reservar:\n${items.map(x => `- ${x.t}: ${x.s.replace(/\.$/, '')}. ${pesos(x.p)}`).join('\n')}\nTotal aproximado: ${pesos(items.reduce((s, x) => s + x.p, 0))}`;
 function visita() {
   pinta($('[data-visita]'), items.length ? `<ul class="items">${items.map(x => `<li><span>${esc(x.t)}<small>${esc(x.s)}</small></span><b>${pesos(x.p)}</b><button type="button" class="quitar" data-quita="${esc(x.k)}" aria-label="Quitar ${esc(x.t)}, ${esc(x.s)}">Quitar</button></li>`).join('')}</ul>
     <p class="suma"><span>Total aproximado</span><b>${pesos(items.reduce((s, x) => s + x.p, 0))}</b></p>
@@ -420,7 +427,7 @@ const ACC = {
   },
   gente: v => { est.gente = Math.min(DEP[est.dep].cant, Math.max(1, est.gente + +v)); tuTurno(); },
   reservar: confirmaTurno, lugar,
-  clip: v => { clip = +v; repeticion(true); }, play: () => repeticion(true),
+  clip: v => { clip = +v; repeticion(!quieto.matches); }, play: () => repeticion(true),
   filtro: v => { filtro = v; clases(); }, clase: v => clase(+v),
   kora: v => { kora.h = +v; kora.c = 0; pilates(); },
   camilla: v => { kora.c = kora.c === +v ? 0 : +v; pilates(); }, koraOk: reservaCamilla,
